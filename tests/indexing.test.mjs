@@ -48,7 +48,10 @@ test("canonical pages and tracking variants retain clean canonical URLs", async 
 test("sitemap lists only clean canonical URLs and robots allows recrawling", async () => {
   const sitemap = await (await fetch(`${base}/sitemap.xml`)).text();
   const urls = [...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map(match => new URL(match[1]));
-  assert.equal(urls.length, 11);
+  assert.equal(urls.length, 14);
+  for (const slug of ["southbound", "peace-vs-chaos", "5am"]) {
+    assert.ok(urls.some(url => url.pathname === `/music/${slug}`));
+  }
   for (const url of urls) {
     assert.equal(url.origin, origin);
     assert.equal(url.search, "");

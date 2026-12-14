@@ -1,6 +1,7 @@
 "use client";
 
 import { motion } from "framer-motion";
+import Link from "next/link";
 import Navbar from "../components/Navbar";
 
 export default function AboutPage() {
@@ -89,8 +90,8 @@ export default function AboutPage() {
             focuses on artist discovery, and CDVRS Sports brings basketball and
             culture together.
           </p>
-          <a href="/music" className="mt-6 inline-block underline underline-offset-4">Explore CDVRS releases</a>
-          <a href="/contact" className="ml-6 mt-6 inline-block underline underline-offset-4">Production &amp; engineering enquiries</a>
+          <Link href="/music" className="mt-6 inline-block underline underline-offset-4">Explore CDVRS releases</Link>
+          <Link href="/contact" className="ml-6 mt-6 inline-block underline underline-offset-4">Production &amp; engineering enquiries</Link>
         </motion.div>
 
       </div>

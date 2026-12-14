@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { artistProfiles } from "../data/site";
 export default function Footer() {
   return (
     <footer className="artist-footer" id="socials">
@@ -12,34 +13,9 @@ export default function Footer() {
           </h2>
         </div>
         <div className="footer-socials">
-          <a
-            href="https://www.instagram.com/camerondankwa/"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Instagram ↗
-          </a>
-          <a
-            href="https://www.youtube.com/@CDVRSWRLD"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            YouTube ↗
-          </a>
-          <a
-            href="https://www.tiktok.com/@cdvrs_"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            TikTok ↗
-          </a>
-          <a
-            href="https://open.spotify.com/artist/1C1YzVPfV5sNBGwhMsNFRl"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Spotify ↗
-          </a>
+          {artistProfiles.map(profile => (
+            <a key={profile.name} href={profile.url} target="_blank" rel="noopener noreferrer">{profile.name} ↗</a>
+          ))}
         </div>
       </div>
       <div className="footer-bottom">
@@ -47,6 +23,15 @@ export default function Footer() {
         <p>Music. People. Possibility.</p>
         <Link href="/contact">Contact ↗</Link>
       </div>
+      <nav className="footer-pages" aria-label="Explore CDVRS">
+        <Link href="/about">About CDVRS</Link>
+        <Link href="/music">Music &amp; releases</Link>
+        <Link href="/videos">Music videos</Link>
+        <Link href="/cdvrswrld">CDVRSWRLD</Link>
+        <Link href="/no-pressure">No Pressure</Link>
+        <Link href="/sports">CDVRS Sports</Link>
+        <Link href="/contact">Contact CDVRS</Link>
+      </nav>
     </footer>
   );
 }

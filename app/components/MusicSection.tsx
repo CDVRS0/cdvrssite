@@ -43,6 +43,9 @@ export default function MusicSection() {
             Apple Music ↗
           </a>
         </div>
+        <Link href="/music/southbound" className="text-link">
+          SOUTHBOUND — tracklist &amp; credits →
+        </Link>
         <Link href="/music" className="text-link">
           More records. More stories. Explore the catalogue ↗
         </Link>
