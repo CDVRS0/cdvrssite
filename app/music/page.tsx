@@ -5,6 +5,8 @@ import Discography from "../components/Discography";
 import CreditsSection from "../components/CreditsSection";
 import MusicVideos from "../components/MusicVideos";
 import releases from "../data/discography.json";
+import Link from "next/link";
+import { featuredReleases } from "../data/releases";
 
 const southbound = releases.find((release) => release.title === "SOUTHBOUND")!;
 
@@ -42,6 +44,13 @@ export default function MusicPage() {
               <SouthboundPress />
             </div>
             <iframe title="Listen to SOUTHBOUND by CDVRS on Spotify" src="https://open.spotify.com/embed/album/5wjmUNQHPoRSoVRvpMVhZJ" height="352" loading="lazy" allow="autoplay *; encrypted-media *; fullscreen *; clipboard-write" className="w-full rounded-xl border-0" />
+          </div>
+        </section>
+        <section className="mx-auto max-w-6xl px-6 py-12 sm:px-10 xl:px-0" aria-labelledby="release-pages-heading">
+          <h2 id="release-pages-heading" className="font-mono text-3xl font-bold">Inside the records</h2>
+          <p className="mt-4 leading-7">Tracklists, listening links and the work behind CDVRS releases.</p>
+          <div className="mt-8 grid gap-6 md:grid-cols-3">
+            {featuredReleases.map(release => <article key={release.slug} className="border border-current/20 p-6"><h3 className="font-mono text-2xl font-bold"><Link href={`/music/${release.slug}`} className="underline underline-offset-4">{release.title} →</Link></h3><p className="mt-4 text-sm leading-7">{release.description}</p></article>)}
           </div>
         </section>
         <MusicVideos />

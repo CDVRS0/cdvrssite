@@ -1,0 +1,118 @@
+[
+  {
+    "id": "6773625550",
+    "slug": "southbound",
+    "description": "Three tracks, three states of mind. SOUTHBOUND moves through lo-fi hip-hop, Miami bass and amapiano, from REFLECT through SOUTHBOUND to BAKE.",
+    "videoId": null,
+    "tracks": [
+      {
+        "name": "Reflect",
+        "position": 1,
+        "durationSeconds": 237,
+        "apple": "https://music.apple.com/gb/album/reflect/6773625550?i=6773625553",
+        "credits": {
+          "roles": [
+            "Composition",
+            "Mixing",
+            "Production"
+          ],
+          "sources": [
+            "https://muso.ai/track/a19840ba-ef17-49f4-aa21-b28f1f6170e4"
+          ]
+        }
+      },
+      {
+        "name": "Southbound",
+        "position": 2,
+        "durationSeconds": 202,
+        "apple": "https://music.apple.com/gb/album/southbound/6773625550?i=6773625555",
+        "credits": {
+          "roles": [
+            "Composition",
+            "Mixing",
+            "Production"
+          ],
+          "sources": [
+            "https://muso.ai/track/9de2b1ee-9a3a-449b-b6b7-fa501dce1586"
+          ]
+        }
+      },
+      {
+        "name": "Bake",
+        "position": 3,
+        "durationSeconds": 292,
+        "apple": "https://music.apple.com/gb/album/bake/6773625550?i=6773625556",
+        "credits": {
+          "roles": [
+            "Composition",
+            "Mixing",
+            "Production"
+          ],
+          "sources": [
+            "https://muso.ai/track/86d7ac5e-b006-469a-8f07-2a51edf2c560"
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "id": "6815326494",
+    "slug": "peace-vs-chaos",
+    "description": "PEACE VS CHAOS is a 2026 single by CDVRS. Listen to the record, watch the official music video and explore the composition and production credits.",
+    "videoId": "ee8Epim6Eek",
+    "tracks": [
+      {
+        "name": "PEACE VS CHAOS",
+        "position": 1,
+        "durationSeconds": 224,
+        "apple": "https://music.apple.com/gb/album/peace-vs-chaos/6815326494?i=6815326495",
+        "credits": {
+          "roles": [
+            "Composition",
+            "Production"
+          ],
+          "sources": [
+            "https://muso.ai/track/cd92df5d-25f8-4276-b832-97674cf7cbd7"
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "id": "1896200031",
+    "slug": "5am",
+    "description": "5AM brings together the original recording, a sped-up version and a slowed and reverbed version. Explore the three-track release and watch the music video.",
+    "videoId": "qGuP7TyUdGY",
+    "tracks": [
+      {
+        "name": "5AM",
+        "position": 1,
+        "durationSeconds": 190,
+        "apple": "https://music.apple.com/gb/album/5am/1896200031?i=6766113321",
+        "credits": null
+      },
+      {
+        "name": "5AM (SPED UP)",
+        "position": 2,
+        "durationSeconds": 133,
+        "apple": "https://music.apple.com/gb/album/5am-sped-up/1896200031?i=6766113322",
+        "credits": {
+          "roles": [
+            "Composition",
+            "Lyrics"
+          ],
+          "sources": [
+            "https://muso.ai/track/3459ad00-c4ad-4ef0-bcd0-86d6a6e04fa0"
+          ]
+        }
+      },
+      {
+        "name": "5AM (SLOWED & REVERBED)",
+        "position": 3,
+        "durationSeconds": 218,
+        "apple": "https://music.apple.com/gb/album/5am-slowed-reverbed/1896200031?i=6766113323",
+        "credits": null
+      }
+    ]
+  }
+]

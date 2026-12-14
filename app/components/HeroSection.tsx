@@ -19,8 +19,8 @@ export default function HeroSection() {
             For the <em>journey.</em>
           </h2>
           <p>
-            Records from my world to yours. I’m Cameron — recording artist,
-            producer and the person behind CDVRS.
+            Records from my world to yours. I’m Cameron Dankwa, the UK recording
+            artist and producer behind CDVRS.
           </p>
           <Link className="artist-button" href="/#music">
             Find your frequency <span>↘</span>

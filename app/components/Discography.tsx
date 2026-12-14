@@ -3,6 +3,7 @@
 import Image from "next/image";
 import { useState } from "react";
 import releases from "../data/discography.json";
+import { releasePath } from "../data/releases";
 
 const categories = ["All releases", "CDVRS", "Collaborations"] as const;
 
@@ -41,15 +42,16 @@ export default function Discography() {
       <div className="mt-8 grid gap-x-6 gap-y-10 sm:grid-cols-2 lg:grid-cols-3">
         {filtered.map((release) => (
           <article key={release.id} className="min-w-0">
-            <a href={release.spotify} target="_blank" rel="noopener noreferrer" className="group block" aria-label={`Listen to ${release.title} by ${release.artists} on Spotify (opens in a new tab)`}>
+            <a href={releasePath(release.id) || release.spotify} target={releasePath(release.id) ? undefined : "_blank"} rel={releasePath(release.id) ? undefined : "noopener noreferrer"} className="group block" aria-label={releasePath(release.id) ? `${release.title} by ${release.artists}: tracks, listening links and credits` : `Listen to ${release.title} by ${release.artists} on Spotify (opens in a new tab)`}>
               <div className="relative aspect-square overflow-hidden border border-[rgb(var(--foreground))]/15 bg-[rgb(var(--surface))]/10">
                 <Image src={release.cover} alt={`${release.title} cover artwork`} fill sizes="(max-width: 639px) 100vw, (max-width: 1023px) 50vw, 33vw" className="object-cover transition duration-300 group-hover:scale-105" />
               </div>
               <p className="mt-4 text-xs uppercase tracking-widest text-[rgb(var(--accent))]">{release.type} · <time dateTime={release.date}>{new Intl.DateTimeFormat("en-GB", { day: "numeric", month: "short", year: "numeric", timeZone: "UTC" }).format(new Date(release.date))}</time></p>
               <h3 className="mt-2 break-words text-2xl font-bold">{release.title}</h3>
               <p className="mt-2 text-sm text-[rgb(var(--muted))]">{release.artists}</p>
-              <p className="mt-4 text-sm underline underline-offset-4">Listen on Spotify ↗</p>
+              <p className="mt-4 text-sm underline underline-offset-4">{releasePath(release.id) ? "Tracklist & credits →" : "Listen on Spotify ↗"}</p>
             </a>
+            {releasePath(release.id) && <a href={release.spotify} target="_blank" rel="noopener noreferrer" className="mr-5 mt-3 inline-block text-sm underline underline-offset-4">Spotify ↗</a>}
             {release.apple && <a href={release.apple} target="_blank" rel="noopener noreferrer" className="mt-3 inline-block text-sm text-[rgb(var(--muted))] underline underline-offset-4" aria-label={`Listen to ${release.title} by ${release.artists} on Apple Music`}>Apple Music ↗</a>}
             <div className="mt-4">
               <button type="button" aria-expanded={previewId === release.id} aria-controls={`player-${release.id}`} onClick={() => setPreviewId(previewId === release.id ? null : release.id)} className="border border-[rgb(var(--foreground))]/25 px-4 py-2 text-sm" aria-label={`${previewId === release.id ? "Close" : "Preview"} ${release.title} by ${release.artists}`}>{previewId === release.id ? "Close player" : "Preview release"}</button>

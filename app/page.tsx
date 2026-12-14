@@ -4,9 +4,22 @@ import MusicSection from "./components/MusicSection";
 import ArtistJournal from "./components/ArtistJournal";
 import Link from "next/link";
 import Image from "next/image";
+import JsonLd from "./components/JsonLd";
+import { siteUrl, artistId, websiteId } from "./data/site";
 export default function Home() {
   return (
     <main className="artist-site">
+      <JsonLd data={{
+        "@context": "https://schema.org",
+        "@type": "WebSite",
+        "@id": websiteId,
+        name: "CDVRS",
+        alternateName: "CDVRSWRLD",
+        url: `${siteUrl}/`,
+        inLanguage: "en-GB",
+        about: { "@id": artistId },
+        publisher: { "@id": artistId },
+      }} />
       <Navbar />
       <HeroSection />
       <div className="artist-ticker" aria-hidden="true">

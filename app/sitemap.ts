@@ -1,4 +1,5 @@
 import type { MetadataRoute } from "next";
+import { featuredReleases } from "./data/releases";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const baseUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://www.cdvrswrld.com";
@@ -14,6 +15,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "/cdvrswrld",
     "/shop",
     "/archive",
+    ...featuredReleases.map(release => `/music/${release.slug}`),
   ];
 
   return routes.map((route) => ({
