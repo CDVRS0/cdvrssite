@@ -38,5 +38,8 @@ Do not block query URLs in robots.txt or use the removal tool to consolidate
 duplicates. Google's guidance recommends permanent redirects and canonical
 signals: https://developers.google.com/search/docs/crawling-indexing/consolidate-duplicate-urls
 
-Search Console actions require access to the verified property and have not
-been performed by this code change.
+On 14 December 2026, Search Console confirmed that the homepage was added to
+the priority crawl queue and that the sitemap was resubmitted successfully
+(11 discovered pages at that time). This confirms submission, not completion
+of recrawling or changes to search results. The subsequent exclusion review
+and expanded release-page sitemap are documented in `SEO-REVIEW.md`.
