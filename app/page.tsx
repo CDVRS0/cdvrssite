@@ -1,18 +1,13 @@
-import { Suspense } from "react";
 import Navbar from "./components/Navbar";
 import HeroSection from "./components/HeroSection";
 import MusicSection from "./components/MusicSection";
 import ArtistJournal from "./components/ArtistJournal";
-import HomeSectionScroller from "./components/HomeSectionScroller";
 import Link from "next/link";
 import Image from "next/image";
 export default function Home() {
   return (
     <main className="artist-site">
       <Navbar />
-      <Suspense fallback={null}>
-        <HomeSectionScroller />
-      </Suspense>
       <HeroSection />
       <div className="artist-ticker" aria-hidden="true">
         <span>INDEPENDENT SPIRIT. OPEN FREQUENCIES. CREATE YOUR WORLD. ↗</span>
