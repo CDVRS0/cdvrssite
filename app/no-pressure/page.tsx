@@ -4,6 +4,8 @@ import { motion } from "framer-motion";
 import EnquiryDraft from "../components/EnquiryDraft";
 import Navbar from "../components/Navbar";
 import NoPressureEpisodes from "../components/NoPressureEpisodes";
+import NoPressureApplication from "../components/NoPressureApplication";
+import Image from "next/image";
 
 const fadeUp = {
   hidden: { opacity: 0, y: 40 },
@@ -34,39 +36,26 @@ export default function NoPressurePage() {
       <Navbar />
 
       {/* HERO */}
-      <section className="relative flex min-h-screen w-full flex-col justify-end overflow-hidden px-6 pb-24 pt-36 sm:px-10">
-        <img
-          src="/World/Studio/NEW NP.PNG"
-          alt="No Pressure creative label artwork"
-          className="pointer-events-none absolute inset-0 h-full w-full object-cover opacity-20 grayscale"
-        />
-        <div className="pointer-events-none absolute inset-0 bg-[repeating-linear-gradient(0deg,rgba(255,255,255,0.04)_0,rgba(255,255,255,0.04)_1px,transparent_1px,transparent_12px)] opacity-25" />
-        <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_80%_60%_at_10%_90%,rgba(var(--accent),0.18)_0%,transparent_65%)]" />
-        <motion.div
-          initial="hidden"
-          animate="show"
-          variants={{ show: { transition: { staggerChildren: 0.1 } } }}
-          className="relative z-10 mx-auto w-full max-w-6xl"
-        >
-          <motion.p variants={fadeUp} transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }} className="font-mono text-xs uppercase tracking-[0.4em] text-[rgb(var(--accent))]">
-            CDVRSWRLD
-          </motion.p>
-          <motion.h1 variants={fadeUp} transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1] }} className="mt-6 font-mono text-[18vw] font-black uppercase leading-[0.85] tracking-[0.02em] md:text-[10vw]">
-            No<br />Pressure
-          </motion.h1>
-          <motion.p variants={fadeUp} transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1] }} className="mt-8 max-w-2xl text-lg leading-8 text-[rgb(var(--muted))]">
-            A creative label and artist discovery platform for new sounds, emerging talent, curated releases, and artist development — spanning the UK, France and Italy.
-          </motion.p>
-          <motion.div variants={fadeUp} transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1] }} className="mt-10 flex flex-col gap-4 sm:flex-row">
-            <a href="#episodes" className="border border-white bg-white px-8 py-4 font-mono text-xs font-black uppercase tracking-[0.22em] text-black transition hover:border-[rgb(var(--accent))] hover:bg-[rgb(var(--accent))] hover:text-white">
-              Watch Episodes
-            </a>
-            <a href="#listen" className="border border-white/30 px-8 py-4 font-mono text-xs font-black uppercase tracking-[0.22em] text-white transition hover:border-[rgb(var(--accent))] hover:text-[rgb(var(--accent))]">
-              Listen &amp; follow
-            </a>
+      <section className="relative w-full overflow-hidden bg-[#080808] px-6 pb-16 pt-32 text-white sm:px-10 md:pb-24 md:pt-40">
+        <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_70%_80%_at_85%_70%,rgba(16,55,255,0.14),transparent_75%)]" />
+        <motion.div initial="hidden" animate="show" variants={{ show: { transition: { staggerChildren: 0.1 } } }} className="relative z-10 mx-auto grid max-w-6xl items-center gap-8 md:grid-cols-[1.2fr_1fr]">
+          <div>
+            <motion.p variants={fadeUp} className="font-mono text-xs uppercase tracking-[0.4em] text-[#7791ff]">CDVRSWRLD</motion.p>
+            <motion.h1 variants={fadeUp} className="mt-6 font-mono text-[15vw] font-black uppercase leading-[0.88] tracking-tight sm:text-7xl lg:text-8xl">No<br />Pressure</motion.h1>
+            <motion.p variants={fadeUp} className="mt-7 max-w-xl text-base leading-8 text-neutral-300">A creative label and artist discovery platform for new sounds, emerging talent, curated releases, and artist development — spanning the UK, France and Italy.</motion.p>
+            <motion.div variants={fadeUp} className="mt-8 flex flex-wrap gap-3">
+              <a href="#apply" className="bg-[#123fff] px-6 py-4 font-mono text-xs font-black uppercase tracking-[0.14em] text-white transition hover:bg-[#3055ff]">Apply for No Mic ↗</a>
+              <a href="#episodes" className="border border-white/35 px-6 py-4 font-mono text-xs font-black uppercase tracking-[0.14em] text-white transition hover:border-white">Watch Episodes</a>
+              <a href="#listen" className="border border-white/35 px-6 py-4 font-mono text-xs font-black uppercase tracking-[0.14em] text-white transition hover:border-white">Listen &amp; follow</a>
+            </motion.div>
+          </div>
+          <motion.div variants={fadeUp} className="mx-auto w-full max-w-[470px] overflow-hidden bg-black">
+            <Image src="/World/Studio/no-pressure-logo.webp" alt="No Pressure — blue NP monogram and white No Pressure wordmark" width={750} height={750} unoptimized priority className="h-auto w-full object-contain" />
           </motion.div>
         </motion.div>
       </section>
+
+      <NoPressureApplication />
 
       {/* PILLARS */}
       <section className="border-t border-[rgb(var(--foreground))]/10 px-6 py-24 sm:px-10">

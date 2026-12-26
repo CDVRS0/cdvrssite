@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { CookieSettingsButton } from "./CookieConsent";
 import { artistProfiles } from "../data/site";
 export default function Footer() {
   return (
@@ -31,6 +32,8 @@ export default function Footer() {
         <Link href="/no-pressure">No Pressure</Link>
         <Link href="/sports">CDVRS Sports</Link>
         <Link href="/contact">Contact CDVRS</Link>
+        <Link href="/privacy">Privacy &amp; cookies</Link>
+        <CookieSettingsButton />
       </nav>
     </footer>
   );

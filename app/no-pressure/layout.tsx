@@ -10,7 +10,7 @@ export const metadata: Metadata = {
     description:
       "Discover emerging artists, curated sounds, releases, and creative work from No Pressure.",
     url: "/no-pressure",
-    images: [{ url: "/covers/JUNINP.png", alt: "No Pressure" }],
+    images: [{ url: "/World/Studio/no-pressure-logo.webp", alt: "No Pressure" }],
   },
 };
 

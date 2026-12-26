@@ -3,6 +3,7 @@ import JsonLd from "./components/JsonLd";
 import { siteUrl, artistId, artistProfiles, homeTitle, homeDescription } from "./data/site";
 import ConversionTracking from "./components/ConversionTracking";
 import Footer from "./components/Footer";
+import CookieConsent from "./components/CookieConsent";
 import Providers from "./providers";
 import { Analytics } from "@vercel/analytics/next";
 import "./globals.css";
@@ -88,6 +89,7 @@ export default function RootLayout({
         <Providers>{children}<Footer /></Providers>
         <Analytics />
         <ConversionTracking />
+        <CookieConsent />
       </body>
     </html>
   );
