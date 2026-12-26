@@ -3,7 +3,7 @@ import Link from "next/link";
 
 const worlds = [
   { title: "CDVLabs", line: "Start with a beat.", description: "Instrumentals and production from the same world as the records. Find the starting point for your next idea.", href: "https://beats.cdvrswrld.com/", image: "/covers/ME.PNG", alt: "CDVRS at the studio mixing desk", action: "Explore my beats" },
-  { title: "No Pressure", line: "Make room for new voices.", description: "Artist discovery, collaborations and a platform for sounds from the UK and beyond.", href: "/no-pressure", image: "/World/Studio/NEW NP.PNG", alt: "No Pressure artwork", action: "Watch the episodes" },
+  { title: "No Pressure", line: "Make room for new voices.", description: "Artist discovery, collaborations and a platform for sounds from the UK and beyond.", href: "/no-pressure", image: "/World/Studio/no-pressure-logo.webp", alt: "No Pressure artwork", action: "Watch the episodes" },
   { title: "CDVRS Sports", line: "From the studio to the court.", description: "Basketball runs, Takeover 3x3 and the people who bring the game to life.", href: "/sports", image: "/World/Sports/4.jpg", alt: "Basketball at a CDVRS Sports event", action: "Step onto the court" },
 ];
 
