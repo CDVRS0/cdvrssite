@@ -86,7 +86,7 @@ function initializePixel() {
   active = true;
 }
 function isNoPressurePage() {
-  return location.pathname.replace(/\/$/, "") === "/no-pressure";
+  return (location.hostname === "www.cdvrswrld.com" || location.hostname === "cdvrswrld.com") && location.pathname.replace(/\/$/, "") === "/no-pressure";
 }
 export function syncMetaPixel() {
   if (getMarketingChoice() !== "accepted" || !isNoPressurePage()) {

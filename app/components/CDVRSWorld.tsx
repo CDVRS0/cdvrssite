@@ -18,7 +18,7 @@ export default function CDVRSWorld() {
           {worlds.map((world) => (
             <article key={world.title} className="min-w-0 border border-[rgb(var(--foreground))]/15">
               <div className="relative aspect-[4/3] overflow-hidden">
-                <Image src={world.image} alt={world.alt} fill sizes="(max-width: 767px) 100vw, 33vw" className="object-cover" />
+                <Image src={world.image} alt={world.alt} unoptimized={world.title === "No Pressure"} fill sizes="(max-width: 767px) 100vw, 33vw" className={world.title === "No Pressure" ? "bg-black object-contain" : "object-cover"} />
               </div>
               <div className="p-6">
                 <p className="font-mono text-[10px] uppercase tracking-[0.2em] text-[rgb(var(--accent))]">{world.title}</p>

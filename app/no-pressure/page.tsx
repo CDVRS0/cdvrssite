@@ -50,7 +50,7 @@ export default function NoPressurePage() {
             </motion.div>
           </div>
           <motion.div variants={fadeUp} className="mx-auto w-full max-w-[470px] overflow-hidden bg-black">
-            <Image src="/World/Studio/no-pressure-logo.webp" alt="No Pressure — blue NP monogram and white No Pressure wordmark" width={750} height={750} priority className="h-auto w-full object-contain" />
+            <Image src="/World/Studio/no-pressure-logo.webp" alt="No Pressure — blue NP monogram and white No Pressure wordmark" width={750} height={750} unoptimized priority className="h-auto w-full object-contain" />
           </motion.div>
         </motion.div>
       </section>
