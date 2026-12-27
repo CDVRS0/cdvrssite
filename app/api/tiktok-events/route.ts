@@ -1,5 +1,9 @@
 // Server-side advertising events. Only the two explicitly supported No Pressure events.
 import { NextRequest, NextResponse } from "next/server";
+import { readLimitedBody } from "../../lib/request-body";
+import { rateLimit } from "../../lib/rate-limit";
+
+export const maxDuration = 15;
 
 const HOSTS = new Set(["www.cdvrswrld.com", "cdvrswrld.com"]);
 const ID = /^[a-zA-Z0-9_.-]{1,512}$/;
@@ -11,18 +15,19 @@ export async function POST(request: NextRequest) {
       request.cookies.get("cdvrs-marketing-consent-v2")?.value !== "accepted") {
     return NextResponse.json({ ok: false }, { status: 403 });
   }
+  const limited = rateLimit(request, "tiktok", 30, 60_000);
+  if (limited) return limited;
   const token = process.env.TIKTOK_ACCESS_TOKEN;
   const pixel = process.env.NEXT_PUBLIC_TIKTOK_PIXEL_ID;
   if (!token || !pixel) return NextResponse.json({ ok: false }, { status: 503 });
-  if (!request.headers.get("content-type")?.startsWith("application/json")) {
+  if (request.headers.get("content-type")?.split(";")[0].trim().toLowerCase() !== "application/json") {
     return NextResponse.json({ ok: false }, { status: 415 });
   }
   let body: { event?: unknown; event_id?: unknown; ttclid?: unknown };
   try {
-    const raw = await request.text();
-    if (raw.length > 2000) return NextResponse.json({ ok: false }, { status: 413 });
+    const raw = await readLimitedBody(request, 2000);
     body = JSON.parse(raw);
-  } catch { return NextResponse.json({ ok: false }, { status: 400 }); }
+  } catch (error) { return NextResponse.json({ ok: false }, { status: error instanceof RangeError ? 413 : 400 }); }
   if (!body || (body.event !== "Lead" && body.event !== "ViewContent") ||
       typeof body.event_id !== "string" || !UUID.test(body.event_id)) {
     return NextResponse.json({ ok: false }, { status: 400 });
