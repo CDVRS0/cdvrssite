@@ -1,3 +1,4 @@
+import { auditSecurity } from "../../lib/security-audit";
 // Server-side advertising events. Only the two explicitly supported No Pressure events.
 import { NextRequest, NextResponse } from "next/server";
 import { readLimitedBody } from "../../lib/request-body";
@@ -8,7 +9,7 @@ export const maxDuration = 15;
 const HOSTS = new Set(["www.cdvrswrld.com", "cdvrswrld.com"]);
 const ID = /^[a-zA-Z0-9_.-]{1,512}$/;
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
-export async function POST(request: NextRequest) {
+async function handlePOST(request: NextRequest) {
   const origin = request.headers.get("origin");
   const hostname = request.nextUrl.hostname;
   if (!HOSTS.has(hostname) || origin !== "https://" + hostname ||
@@ -59,4 +60,16 @@ export async function POST(request: NextRequest) {
     if (!response.ok || result.code !== 0) return NextResponse.json({ ok: false }, { status: 502 });
     return NextResponse.json({ ok: true });
   } catch { return NextResponse.json({ ok: false }, { status: 502 }); }
+}
+
+export async function POST(request: NextRequest) {
+  try {
+    const response = await handlePOST(request);
+    if (response.status >= 400) await auditSecurity(response.status === 429 ? "rate_limited" : response.status >= 500 ? "delivery_failed" : "request_rejected", "/api/tiktok-events", response.status);
+
+    return response;
+  } catch {
+    await auditSecurity("handler_error", "/api/tiktok-events", 500);
+    return Response.json({ error: "The request could not be completed. Please try again." }, { status: 500, headers: { "Cache-Control": "no-store" } });
+  }
 }

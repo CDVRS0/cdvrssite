@@ -1,3 +1,4 @@
+import { auditSecurity } from "../../lib/security-audit";
 import { createHash } from "node:crypto";
 import { Resend } from "resend";
 import { enquiryTypes, type EnquiryType } from "../../data/enquiries";
@@ -10,7 +11,7 @@ const configured = () => Boolean(process.env.RESEND_API_KEY && process.env.RESEN
 const response = (body: object, status = 200) => Response.json(body, { status, headers: { "Cache-Control": "no-store" } });
 export async function GET() { return response({ enabled: configured() }); }
 
-export async function POST(request: Request) {
+async function handlePOST(request: Request) {
   const origin = request.headers.get("origin");
   if (!origin || origin !== new URL(request.url).origin) return response({ error: "Please submit this form from the website." }, 403);
   if (request.headers.get("content-type")?.split(";")[0].trim().toLowerCase() !== "application/json") return response({ error: "Invalid request." }, 415);
@@ -49,5 +50,17 @@ export async function POST(request: Request) {
     return response({ success: true, reference: data.id });
   } catch {
     return response({ error: "We couldn’t confirm sending. Please try again with the same details or use the direct email link." }, 502);
+  }
+}
+
+export async function POST(request: Request) {
+  try {
+    const response = await handlePOST(request);
+    if (response.status >= 400) await auditSecurity(response.status === 429 ? "rate_limited" : response.status >= 500 ? "delivery_failed" : "request_rejected", "/api/enquiries", response.status);
+    else await auditSecurity("enquiry_accepted", "/api/enquiries", response.status);
+    return response;
+  } catch {
+    await auditSecurity("handler_error", "/api/enquiries", 500);
+    return Response.json({ error: "The request could not be completed. Please try again." }, { status: 500, headers: { "Cache-Control": "no-store" } });
   }
 }
