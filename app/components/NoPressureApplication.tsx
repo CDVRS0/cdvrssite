@@ -3,6 +3,7 @@
 import { useEffect, useRef } from "react";
 import Link from "next/link";
 import { trackNoPressureLead } from "../lib/metaPixel";
+import { trackTikTokLead } from "../lib/tiktokPixel";
 
 const FORM_ID = "MekVWl";
 const FORM_URL = "https://tally.so/r/MekVWl";
@@ -31,6 +32,7 @@ export default function NoPressureApplication() {
       seen.current.add(payload.id);
       // Deliberately discard every answer: only a generic Lead event leaves this site.
       trackNoPressureLead();
+      try { trackTikTokLead(); } catch { /* Advertising must never disrupt a successful application. */ }
     }
     window.addEventListener("message", onMessage);
     const url = new URL(EMBED_URL);

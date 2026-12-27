@@ -1,6 +1,6 @@
 // Browser-only marketing consent and narrowly scoped Meta events.
 export type MarketingChoice = "unset" | "accepted" | "rejected";
-const KEY = "cdvrs-marketing-consent-v1";
+const KEY = "cdvrs-marketing-consent-v2";
 const CHANGE = "cdvrs-marketing-consent-change";
 const PIXEL_ID = "626387466889721";
 const SIX_MONTHS = 180 * 24 * 60 * 60 * 1000;
@@ -46,6 +46,8 @@ function clearMarketingCookies() {
 }
 export function setMarketingChoice(choice: "accepted" | "rejected") {
   temporary = choice;
+  // Server-side advertising events require the same explicit opt-in.
+  document.cookie = `${KEY}=${choice}; Max-Age=${SIX_MONTHS / 1000}; Path=/; SameSite=Lax; Secure`;
   try { localStorage.setItem(KEY, JSON.stringify({ choice, expires: Date.now() + SIX_MONTHS })); } catch { /* Session choice still applies. */ }
   if (choice === "rejected") {
     suspendMetaPixel();
