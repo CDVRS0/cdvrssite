@@ -1,5 +1,6 @@
 import Navbar from "./components/Navbar";
 import HeroSection from "./components/HeroSection";
+import catalogue from "./data/discography.json";
 import MusicSection from "./components/MusicSection";
 import ArtistJournal from "./components/ArtistJournal";
 import Link from "next/link";
@@ -22,8 +23,16 @@ export default function Home() {
       }} />
       <Navbar />
       <HeroSection />
-      <div className="artist-ticker" aria-hidden="true">
-        <span>INDEPENDENT SPIRIT. OPEN FREQUENCIES. CREATE YOUR WORLD. ↗</span>
+      <div className="rotation-band">
+        <Image src="/covers/Southbound.png" width={88} height={88} alt="" />
+        <Link href="/music/southbound">
+          <span className="eyebrow">On rotation / 2026</span>
+          <strong>SOUTHBOUND</strong>
+        </Link>
+        <a href={catalogue.find(record => record.title === "SOUTHBOUND")!.spotify}
+          target="_blank" rel="noopener noreferrer" aria-label="Listen on Spotify">
+          <span>Listen on Spotify </span>↗
+        </a>
       </div>
       <MusicSection />
       <ArtistJournal />

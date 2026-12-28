@@ -903,3 +903,118 @@ button:focus-visible {
   font-size: 12px;
 }
 .footer-pages a { text-decoration: underline; text-underline-offset: 4px; }
+
+/* Record sleeve lettering and photographic cover */
+@font-face {
+  font-family: Shrikhand;
+  src: url('/fonts/Shrikhand.ttf');
+  font-display: swap;
+}
+@font-face {
+  font-family: DMSerif;
+  src: url('/fonts/DMSerifDisplay.ttf');
+  font-display: swap;
+}
+.artist-site, .artist-nav { background: #f6efdd; }
+.artist-nav { height: 78px; border-color: #22201c88; }
+.artist-menu-toggle { display: none; }
+.nav-contact { border: 1px solid; border-radius: 40px; padding: 11px 18px; }
+.artist-wordmark, .hero-title {
+  font-family: Shrikhand, Georgia, serif;
+  font-weight: 400;
+  color: #203daa;
+  transform: rotate(-3deg);
+  text-shadow: 0 .015em #f6efdd, 0 .04em #ee602d, 0 .055em #f6efdd, 0 .071em #21317a;
+}
+.artist-wordmark { font-size: 33px; }
+.artist-wordmark span { display: none; }
+.hero-title {
+  font-size: min(22vw, 365px);
+  letter-spacing: -.055em;
+  line-height: .89;
+  margin: .11em 0 .05em;
+  -webkit-text-stroke: .003em #f6efdd;
+}
+.hero-title > span {
+  right: 2%;
+  top: .15em;
+  font: .4em/1 sans-serif;
+  color: #92b741;
+  text-shadow: none;
+  transform: rotate(18deg);
+}
+.hero-composition { align-items: center; margin-bottom: 68px; }
+.hero-copy { padding: 16px 0; max-width: none; }
+.hero-copy h2 { font: 400 min(4.8vw, 79px)/1 DMSerif, Georgia, serif; letter-spacing: -.045em; }
+.hero-copy h2 em { color: #203daa; }
+.hero-copy > p:not(.handwritten) { max-width: 440px; font-size: 16px; line-height: 1.55; }
+.hero-copy .artist-button {
+  border-radius: 40px;
+  box-shadow: 0 3px #141e53;
+  font: bold 12px monospace;
+  text-transform: uppercase;
+  gap: 12px;
+}
+.artist-intro-link { display: inline-block; margin: 20px 0 0 15px; font-size: 13px; border-bottom: 1px solid; }
+.hero-portrait {
+  height: min(32vw, 540px);
+  margin: 0 2% 0 0;
+  border: 10px solid #fffdf5;
+  border-bottom-width: 32px;
+  box-shadow: 0 7px 19px #301f102f;
+}
+.hero-portrait figcaption { bottom: -26px; background: transparent; padding: 4px; left: 0; font-size: 10px; }
+.hero-inset { top: auto; bottom: -38px; left: auto; right: -1%; transform: rotate(9deg); }
+.hero-inset figcaption { width: 100%; text-align: center; }
+.hero-stamp {
+  left: 46%;
+  top: 13%;
+  background: #bcdb69;
+  color: #152860;
+  font: 16px/1 Shrikhand, serif;
+  transform: rotate(-15deg);
+  box-shadow: 2px 3px #152860;
+  outline: 1px dashed #152860;
+  outline-offset: -6px;
+}
+.rotation-band {
+  background: #172d87;
+  color: #fff6da;
+  display: flex;
+  align-items: center;
+  gap: 22px;
+  padding: 25px 5%;
+}
+.rotation-band strong { display: block; font: 3vw/1.2 Shrikhand, serif; }
+.rotation-band .eyebrow { color: #d4ee88; }
+.rotation-band > a:last-child { margin-left:auto; border: 1px solid; border-radius: 40px; padding: 13px 18px; }
+@media(max-width: 760px) {
+  .artist-nav { height: 66px; gap: 12px; }
+  .artist-nav .nav-contact { display: block; font-size: 10px; margin-left: auto; min-height: 0; padding: 9px 12px; }
+  .artist-nav .nav-contact span { font-size: 12px; margin: 0; }
+  .artist-menu-toggle { display: block; font-size: 22px; min-width: 36px; }
+  .artist-nav nav { display: none; }
+  .artist-nav nav[data-open=true] {
+    display: flex; position: absolute; top: 100%; left: 0; width: 100%;
+    justify-content: space-around; background: #f6efdd; padding: 20px 0;
+  }
+  .artist-hero { padding-top: 88px; }
+  .hero-title { font-size: 23vw; margin-top: .2em; }
+  .hero-title > span { font-size: .23em; right: 0; top: -.25em; }
+  .hero-composition { display: flex; flex-direction: column; gap: 0; margin-bottom: 22px; }
+  .hero-portrait { order: -1; width: 92%; height: 78vw; max-height: none; margin: 0; border-width: 6px 6px 28px; }
+  .hero-stamp { top: 9vw; left: 0; width: 76px; height: 76px; font-size: 12px; }
+  .hero-inset { top: 56vw; right: 0; width: 25vw; height: 31vw; border-width: 5px 5px 24px; }
+  .hero-inset figcaption { font-size: 10px; top: calc(100% + 4px); }
+  .hero-copy { padding-top: 44px; width: 100%; }
+  .hero-copy h2 { font-size: 11vw; }
+  .hero-copy .artist-button { font-size: 11px; padding: 15px; }
+  .rotation-band { gap: 12px; padding: 18px 4%; }
+  .rotation-band img { width: 17vw; }
+  .rotation-band strong { font-size: 6vw; }
+  .rotation-band > a:last-child { padding: 8px 12px; }
+  .rotation-band > a:last-child span { display: none; }
+}
+.nav-contact span, .artist-intro-link, .rotation-band > a:last-child {
+  font-family: Arial, "DejaVu Sans", sans-serif;
+}

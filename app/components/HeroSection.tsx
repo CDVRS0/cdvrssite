@@ -23,9 +23,9 @@ export default function HeroSection() {
             artist and producer behind CDVRS.
           </p>
           <Link className="artist-button" href="/#music">
-            Find your frequency <span>↘</span>
+            Listen to my music <span>↘</span>
           </Link>
-          <span className="hero-side-note">SOUNDTRACKS TO THE IN-BETWEEN.</span>
+          <Link className="artist-intro-link" href="/cdvrswrld">Get to know me ↗</Link>
         </div>
         <figure className="hero-portrait">
           <Image
@@ -57,10 +57,6 @@ export default function HeroSection() {
           />
           <figcaption>just me, being me.</figcaption>
         </figure>
-      </div>
-      <div className="hero-bottom">
-        <span>THE MUSIC / THE PROCESS / THE PERSON</span>
-        <Link href="/cdvrswrld">Get to know me ↗</Link>
       </div>
     </section>
   );
